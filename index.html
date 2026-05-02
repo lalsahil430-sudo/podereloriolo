@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podere l'Oriolo — Ristorante Toscano</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #b5894a;
+    --gold-light: #d4aa72;
+    --cream: #f7f2e8;
+    --cream-dark: #ede5d0;
+    --earth: #3a2f1e;
+    --earth-mid: #6b5740;
+    --earth-light: #9c8064;
+    --olive: #5a6b3a;
+    --olive-light: #7a9050;
+    --rust: #8b4a2a;
+    --white: #fdfaf4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--earth);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(253,250,244,0.97);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--earth); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--earth-mid); }
+  .nav-links a:hover { color: var(--gold-light); }
+  nav.scrolled .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--earth);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(30,20,10,0.55) 0%, rgba(30,20,10,0.3) 50%, rgba(30,20,10,0.7) 100%),
+      url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: slowzoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowzoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-olive {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1506368144391-7a7dd4c71d26?w=1600&q=80') center/cover no-repeat;
+    opacity: 0.0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 2rem;
+    animation: fadeup 1.2s ease both;
+  }
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    animation: fadeup 1.2s 0.2s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+    animation: fadeup 1.2s 0.35s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 3rem;
+    animation: fadeup 1.2s 0.5s ease both;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeup 1.2s 0.65s ease both;
+  }
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: var(--gold);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.9rem 2.5rem;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    z-index: 2;
+    animation: fadeup 1.2s 1s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    animation: scrollpulse 2s ease infinite;
+  }
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--earth);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 0 2rem;
+  }
+
+  /* STORIA */
+  .storia {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 7rem 6rem;
+  }
+  .storia-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--earth-mid);
+    margin-bottom: 1.5rem;
+  }
+  .storia-text p strong {
+    color: var(--earth);
+    font-weight: 500;
+  }
+  .storia-image-wrap {
+    position: relative;
+  }
+  .storia-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+  }
+  .storia-image-accent {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 60%;
+    aspect-ratio: 1;
+    background: var(--gold);
+    opacity: 0.15;
+    z-index: -1;
+  }
+  .info-row {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .info-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .info-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--earth-light);
+  }
+  .info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--earth);
+  }
+
+  /* MENU PREVIEW */
+  .menu-section {
+    background: var(--earth);
+    padding: 7rem 6rem;
+    text-align: center;
+  }
+  .menu-section .section-title { color: var(--white); }
+  .menu-section .section-eyebrow { color: var(--gold-light); }
+  .menu-section .divider { margin: 0 auto 2rem; background: var(--gold); }
+  .menu-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto 4rem;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+  }
+  .menu-card {
+    background: var(--earth);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    transition: background 0.3s;
+  }
+  .menu-card:hover { background: var(--earth-mid); }
+  .menu-card-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .menu-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+  .menu-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .menu-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  /* ATMOSFERA */
+  .atmosfera {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    height: 70vh;
+    min-height: 450px;
+  }
+  .atm-panel {
+    position: relative;
+    overflow: hidden;
+  }
+  .atm-panel img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .atm-panel:hover img { transform: scale(1.06); }
+  .atm-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20,13,5,0.8) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+  }
+  .atm-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    font-style: italic;
+  }
+
+  /* PRENOTAZIONI */
+  .prenotazioni {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .pren-info {
+    background: var(--olive);
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pren-info .section-eyebrow { color: rgba(255,255,255,0.6); }
+  .pren-info .section-title { color: var(--white); }
+  .pren-info .divider { background: rgba(255,255,255,0.3); }
+  .pren-details { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .pren-detail { display: flex; align-items: flex-start; gap: 1rem; }
+  .pren-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .pren-text-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.3rem;
+  }
+  .pren-text-val {
+    font-size: 0.9rem;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .pren-form-side {
+    background: var(--white);
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pren-form-side .section-title { font-size: 2rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--earth-light);
+    margin-bottom: 0.5rem;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 0.8rem 0;
+    border: none;
+    border-bottom: 1px solid var(--cream-dark);
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--earth);
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .submit-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 1rem 2.5rem;
+    background: var(--earth);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+  }
+  .submit-btn:hover { background: var(--gold); }
+
+  /* TERRITORIO */
+  .territorio {
+    background: var(--white);
+    padding: 7rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .terr-image-wrap { position: relative; order: -1; }
+  .terr-image {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  .terr-badge {
+    position: absolute;
+    bottom: 2rem;
+    left: -2rem;
+    background: var(--gold);
+    color: var(--white);
+    padding: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    max-width: 200px;
+    line-height: 1.4;
+  }
+  .territorio p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--earth-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--earth);
+    color: rgba(255,255,255,0.55);
+    padding: 5rem 6rem 3rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.75rem; font-size: 0.85rem; }
+  .footer-col ul a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .storia, .territorio { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .terr-image-wrap { order: 0; }
+    .terr-badge { left: 0; }
+    .atmosfera { grid-template-columns: 1fr; height: auto; }
+    .atm-panel { height: 300px; }
+    .prenotazioni { grid-template-columns: 1fr; }
+    .pren-info, .pren-form-side { padding: 4rem 2rem; }
+    .menu-section { padding: 5rem 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    footer { padding: 4rem 2rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Podere l'Oriolo</a>
+  <ul class="nav-links">
+    <li><a href="#storia">La Storia</a></li>
+    <li><a href="#menu">Il Menù</a></li>
+    <li><a href="#territorio">Il Territorio</a></li>
+    <li><a href="#prenotazioni">Prenota</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Impruneta · Firenze · dal cuore della Toscana</p>
+    <h1 class="hero-title">Podere<br><em>l'Oriolo</em></h1>
+    <p class="hero-subtitle">Ristorante Toscano · Cucina del Territorio</p>
+    <div class="hero-ctas">
+      <a href="#prenotazioni" class="btn-primary">Prenota un Tavolo</a>
+      <a href="#menu" class="btn-outline">Scopri il Menù</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scorri</span>
+  </div>
+</section>
+
+<!-- STORIA -->
+<section class="storia" id="storia">
+  <div class="storia-text">
+    <span class="section-eyebrow">La nostra storia</span>
+    <h2 class="section-title">Radici profonde<br>nella terra <em>toscana</em></h2>
+    <div class="divider"></div>
+    <p>Immerso tra le dolci colline di Impruneta, a pochi chilometri da Firenze, Podere l'Oriolo è un luogo dove il <strong>tempo rallenta</strong> e la cucina racconta storie antiche.</p>
+    <p>La nostra filosofia è semplice: rispettare la stagionalità, valorizzare i produttori locali e portare in tavola <strong>sapori autentici</strong> con l'eleganza di una cucina curata in ogni dettaglio.</p>
+    <p>Ogni piatto è un omaggio alla tradizione contadina toscana, reinterpretata con passione e rispetto per la materia prima.</p>
+    <div class="info-row">
+      <div class="info-item">
+        <span class="info-label">Orari</span>
+        <span class="info-value">Aperto fino alle 23:00</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Servizi</span>
+        <span class="info-value">In loco · Asporto</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Cucina</span>
+        <span class="info-value">Toscana</span>
+      </div>
+    </div>
+  </div>
+  <div class="storia-image-wrap">
+    <img class="storia-image"
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+      alt="Interno del ristorante Podere l'Oriolo">
+    <div class="storia-image-accent"></div>
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section class="menu-section" id="menu">
+  <span class="section-eyebrow">La cucina</span>
+  <h2 class="section-title">Il Menù</h2>
+  <div class="divider"></div>
+  <p class="menu-intro">Piatti della tradizione toscana preparati con ingredienti freschi e stagionali, selezionati dai migliori produttori della zona.</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <p class="menu-card-cat">Antipasti</p>
+      <h3 class="menu-card-name">Crostini al Fegatino</h3>
+      <p class="menu-card-desc">La ricetta classica fiorentina su pane abbrustolito, con capperi e acciughe del Cantabrico.</p>
+      <span class="menu-card-price">€ 9</span>
+    </div>
+    <div class="menu-card">
+      <p class="menu-card-cat">Primi</p>
+      <h3 class="menu-card-name">Pappardelle al Cinghiale</h3>
+      <p class="menu-card-desc">Pasta fatta in casa con ragù di cinghiale toscano a lunga cottura, alloro e bacche di ginepro.</p>
+      <span class="menu-card-price">€ 16</span>
+    </div>
+    <div class="menu-card">
+      <p class="menu-card-cat">Secondi</p>
+      <h3 class="menu-card-name">Bistecca alla Fiorentina</h3>
+      <p class="menu-card-desc">Chianina IGP, cotta alla griglia su brace di ulivo. Servita con fagioli cannellini all'olio nuovo.</p>
+      <span class="menu-card-price">€ 42 / kg</span>
+    </div>
+    <div class="menu-card">
+      <p class="menu-card-cat">Dolci</p>
+      <h3 class="menu-card-name">Cantucci e Vin Santo</h3>
+      <p class="menu-card-desc">Biscotti alle mandorle del nostro forno con Vin Santo del Chianti, fine pasto irrinunciabile.</p>
+      <span class="menu-card-price">€ 8</span>
+    </div>
+    <div class="menu-card">
+      <p class="menu-card-cat">Primi</p>
+      <h3 class="menu-card-name">Ribollita</h3>
+      <p class="menu-card-desc">La zuppa povera più ricca della Toscana: cavolo nero, fagioli, pane raffermo e olio extravergine.</p>
+      <span class="menu-card-price">€ 13</span>
+    </div>
+    <div class="menu-card">
+      <p class="menu-card-cat">Antipasti</p>
+      <h3 class="menu-card-name">Affettati Misti</h3>
+      <p class="menu-card-desc">Selezione di salumi toscani: finocchiona DOP, lardo di Colonnata, pecorino stagionato e miele.</p>
+      <span class="menu-card-price">€ 14</span>
+    </div>
+  </div>
+  <a href="#prenotazioni" class="btn-primary">Prenota per Assaggiare</a>
+</section>
+
+<!-- ATMOSFERA GALLERY -->
+<div class="atmosfera">
+  <div class="atm-panel">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Sala del ristorante">
+    <div class="atm-overlay"><span class="atm-label">La sala</span></div>
+  </div>
+  <div class="atm-panel">
+    <img src="https://images.unsplash.com/photo-1528712306091-ed0763094c98?w=800&q=80" alt="Vista panoramica Impruneta">
+    <div class="atm-overlay"><span class="atm-label">Il panorama</span></div>
+  </div>
+  <div class="atm-panel">
+    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80" alt="Cucina aperta">
+    <div class="atm-overlay"><span class="atm-label">La cucina</span></div>
+  </div>
+</div>
+
+<!-- TERRITORIO -->
+<section class="territorio" id="territorio">
+  <div class="terr-image-wrap">
+    <img class="terr-image"
+      src="https://images.unsplash.com/photo-1506368144391-7a7dd4c71d26?w=800&q=80"
+      alt="Colline di Impruneta">
+    <div class="terr-badge">"Tra le colline più belle del Chianti"</div>
+  </div>
+  <div class="terr-text">
+    <span class="section-eyebrow">Il territorio</span>
+    <h2 class="section-title">Impruneta,<br>terra di <em>olio e vino</em></h2>
+    <div class="divider"></div>
+    <p>Siamo a Impruneta, comune a soli 14 km da Firenze, incastonato tra le colline del Chianti. Un territorio famoso in tutto il mondo per la terracotta, l'olio extravergine e i vini pregiati.</p>
+    <p>Podere l'Oriolo si trova in via Imprunetana per Pozzolatico — un angolo tranquillo e panoramico, lontano dal caos della città ma facilmente raggiungibile.</p>
+    <p>Vieni a scoprire un'esperienza autentica, dove il paesaggio entra nel piatto.</p>
+    <div style="margin-top: 2rem;">
+      <a href="https://maps.google.com/?q=Via+Imprunetana+per+Pozzolatico,+72,+50023+Impruneta+FI" target="_blank" class="btn-primary" style="display: inline-block;">Come Raggiungerci</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRENOTAZIONI -->
+<section class="prenotazioni" id="prenotazioni">
+  <div class="pren-info">
+    <span class="section-eyebrow">Vieni a trovarci</span>
+    <h2 class="section-title">Prenota<br>il tuo <em>tavolo</em></h2>
+    <div class="divider"></div>
+    <div class="pren-details">
+      <div class="pren-detail">
+        <div class="pren-icon">⊙</div>
+        <div>
+          <p class="pren-text-label">Indirizzo</p>
+          <p class="pren-text-val">Via Imprunetana per Pozzolatico, 72<br>50023 Impruneta (FI)</p>
+        </div>
+      </div>
+      <div class="pren-detail">
+        <div class="pren-icon">◷</div>
+        <div>
+          <p class="pren-text-label">Orari</p>
+          <p class="pren-text-val">Tutti i giorni · fino alle 23:00<br>Pranzo su prenotazione</p>
+        </div>
+      </div>
+      <div class="pren-detail">
+        <div class="pren-icon">✦</div>
+        <div>
+          <p class="pren-text-label">Servizi</p>
+          <p class="pren-text-val">Consumazione in loco<br>Consegna a domicilio disponibile</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pren-form-side">
+    <span class="section-eyebrow">Richiesta di prenotazione</span>
+    <h3 class="section-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Riserva il<br><em>tuo momento</em></h3>
+    <div class="divider"></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome e Cognome</label>
+        <input type="text" placeholder="Mario Rossi">
+      </div>
+      <div class="form-group">
+        <label>Numero di telefono</label>
+        <input type="tel" placeholder="+39 055 000 0000">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Orario</label>
+        <select>
+          <option>19:30</option>
+          <option>20:00</option>
+          <option>20:30</option>
+          <option>21:00</option>
+          <option>21:30</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Numero di persone</label>
+        <select>
+          <option>1 persona</option>
+          <option>2 persone</option>
+          <option>3 persone</option>
+          <option>4 persone</option>
+          <option>5–8 persone</option>
+          <option>Gruppo 8+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@esempio.it">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Note o richieste speciali</label>
+      <input type="text" placeholder="Allergie, occasioni speciali, ecc.">
+    </div>
+    <button class="submit-btn" onclick="alert('Grazie! Vi contatteremo a breve per confermare la prenotazione.')">Invia Richiesta</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">Podere l'Oriolo</span>
+      <p>Ristorante toscano a Impruneta, tra le colline che guardano Firenze. Una cucina autentica, un luogo da ricordare.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigazione</h4>
+      <ul>
+        <li><a href="#storia">La nostra storia</a></li>
+        <li><a href="#menu">Il menù</a></li>
+        <li><a href="#territorio">Il territorio</a></li>
+        <li><a href="#prenotazioni">Prenota</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contatti</h4>
+      <ul>
+        <li>Via Imprunetana per Pozzolatico, 72</li>
+        <li>50023 Impruneta (FI)</li>
+        <li style="margin-top: 1rem;">Aperto fino alle 23:00</li>
+        <li>Consumazione in loco · Delivery</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Podere l'Oriolo — Ristorante Toscano</span>
+    <span>Impruneta · Firenze · Toscana</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+
+</body>
+</html>
